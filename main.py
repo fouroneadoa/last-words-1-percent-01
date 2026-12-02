@@ -36,6 +36,10 @@ def main():
         raise SystemExit("entry is blank")
     if "\n" in line or "\r" in line:
         raise SystemExit("entry must be a single line")
+    # Tie-break favours fewer bytes: the settled line is pure ASCII, so
+    # enforce that property at runtime - a non-ASCII byte costs a byte.
+    if not line.isascii():
+        raise SystemExit("entry must be pure ASCII")
     if len(line) != EXPECTED_LEN:
         raise SystemExit("entry length %d != settled %d"
                          % (len(line), EXPECTED_LEN))
